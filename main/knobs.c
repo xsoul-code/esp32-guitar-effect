@@ -18,7 +18,7 @@
 #define KNOB_HYST 41                // ~1% of 0..4095, measured ADC noise at rest is ~5
 #define KNOB_END 40                 // raw <= 40 or >= 4095 - 40 counts as the end of the knob
 #define KNOB_GAP_MS 100             // max one SET per knob in this time (loose wire floods the STM32)
-#define MACRO_COUNT 10
+#define MACRO_COUNT 9
 
 // ADC1 on ESP32: GPIO36 = CH0, GPIO39 = CH3, GPIO34 = CH6, GPIO35 = CH7, GPIO32 = CH4, GPIO33 = CH5 (macro)
 static const adc_channel_t knob_ch[KNOB_COUNT] = { ADC_CHANNEL_0, ADC_CHANNEL_3, ADC_CHANNEL_6, ADC_CHANNEL_7, ADC_CHANNEL_4, ADC_CHANNEL_5 };
@@ -38,7 +38,6 @@ static const macro_param_t macro_params[MACRO_COUNT] = {
     { "echo_mix",       0.0f,   1.0f,     false },
     { "echo_time_ms",   20.0f,  1000.0f,  true },
     { "echo_feedback",  0.0f,   0.95f,    false },
-    { "chorus_mix",     0.0f,   1.0f,     false },
     { "chorus_depth",   0.0f,   1.0f,     false },
     { "chorus_rate_hz", 0.05f,  5.0f,     true },
     { "clip_level",     100.0f, 30000.0f, true },

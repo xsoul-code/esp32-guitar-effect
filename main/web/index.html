@@ -103,12 +103,6 @@ canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; 
 <table>
 <tr><td>Częstotliwość LFO</td><td><input type="range" id="chorus_rate_hz" min="0.05" max="5" step="0.05" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_chorus_rate_hz">-</span> Hz</td></tr>
 <tr><td>Głębokość</td><td><input type="range" id="chorus_depth" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_chorus_depth">-</td></tr>
-<tr><td>Miks</td><td><input type="range" id="chorus_mix" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_chorus_mix">-</td></tr>
-<tr><td>Opóźnienie</td><td><input type="range" id="chorus_delay_ms" min="5" max="25" step="0.5" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_chorus_delay_ms">-</span> ms</td></tr>
-<tr><td>Sprzężenie zwrotne</td><td><input type="range" id="chorus_feedback" min="0" max="0.7" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_chorus_feedback">-</td></tr>
-<tr><td>Kształt LFO</td><td><input type="range" id="chorus_shape" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_chorus_shape">-</td></tr>
-<tr><td>Barwa</td><td><input type="range" id="chorus_tone" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_chorus_tone">-</td></tr>
-<tr><td>Stereo</td><td><input type="checkbox" id="chorus_stereo" onchange="send('SET chorus_stereo ' + (this.checked ? 1 : 0))"></td><td></td></tr>
 </table>
 
 <h2>Echo</h2>
@@ -116,16 +110,12 @@ canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; 
 <tr><td>Czas opóźnienia</td><td><input type="range" id="echo_time_ms" min="20" max="1000" step="10" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_echo_time_ms">-</span> ms</td></tr>
 <tr><td>Sprzężenie zwrotne</td><td><input type="range" id="echo_feedback" min="0" max="0.95" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_echo_feedback">-</td></tr>
 <tr><td>Miks</td><td><input type="range" id="echo_mix" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_echo_mix">-</td></tr>
-<tr><td>Barwa</td><td><input type="range" id="echo_tone" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_echo_tone">-</td></tr>
-<tr><td>Modulacja</td><td><input type="range" id="echo_mod" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_echo_mod">-</td></tr>
 </table>
 
 <h2>Reverb</h2>
 <table>
 <tr><td>Miks</td><td><input type="range" id="reverb_mix" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_reverb_mix">-</td></tr>
 <tr><td>Czas zaniku</td><td><input type="range" id="reverb_decay" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_reverb_decay">-</td></tr>
-<tr><td>Tłumienie</td><td><input type="range" id="reverb_damping" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_reverb_damping">-</td></tr>
-<tr><td>Wstępne opóźnienie</td><td><input type="range" id="reverb_predelay_ms" min="0" max="100" step="1" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_reverb_predelay_ms">-</span> ms</td></tr>
 </table>
 
 <h2>Pokrętło makro</h2>
@@ -137,7 +127,6 @@ canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; 
     <option value="echo_mix">Echo - miks</option>
     <option value="echo_time_ms">Echo - czas opóźnienia</option>
     <option value="echo_feedback">Echo - sprzężenie zwrotne</option>
-    <option value="chorus_mix">Chorus - miks</option>
     <option value="chorus_depth">Chorus - głębokość</option>
     <option value="chorus_rate_hz">Chorus - częstotliwość LFO</option>
     <option value="clip_level">Distortion - próg obcinania</option>
