@@ -37,7 +37,9 @@ commands and shows the state reported by the STM32.
   parameter name and the value applied by the STM32.
 - **Six potentiometers** on ADC1. Five have a fixed parameter: `volume`, `drive`,
   `eq_low_db`, `eq_mid_db`, `eq_high_db`. The sixth is a macro knob: its parameter is chosen
-  in the web panel (or `off`) and kept in NVS across power cycles. Each knob sends a `SET`
+  in the web panel (or `off`) and kept in NVS across power cycles. Macro choices: `reverb_mix`,
+  `reverb_decay`, `echo_mix`, `echo_time_ms`, `echo_feedback`, `chorus_depth`,
+  `chorus_rate_hz`, `clip_level`, `clean_gain`. Each knob sends a `SET`
   only when it really moved, and at most one `SET` per 100 ms. Knobs send nothing while the
   link is down.
 - **Live spectrum** - with the panel's spectrum button on, the STM32 sends 16 FFT bands every
@@ -107,8 +109,10 @@ pick the ST-LINK port instead of the ESP32.
 ## Protocol
 
 The ESP32 and the STM32 exchange ASCII lines: `SET`, `GET`, `PING` one way and `VAL`, `END`,
-`HELLO`, `FFT`, `ERR` the other. The full specification, shared with the STM32 repository,
-is in [docs/UART_PROTOCOL.md](docs/UART_PROTOCOL.md).
+`HELLO`, `FFT`, `ERR` the other. Current version is v4 (STM32 sends `HELLO 4`): 21 parameters
+(`GET ALL` = 21 `VAL` lines + `END`), all values are floats and `VAL` always has 3 decimals.
+The full specification, shared with the STM32 repository, is in
+[docs/UART_PROTOCOL.md](docs/UART_PROTOCOL.md).
 
 ## Documentation references
 
