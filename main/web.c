@@ -135,8 +135,8 @@ static const httpd_uri_t ws_uri = { .uri = "/ws", .method = HTTP_GET, .handler =
 static void mdns_start(void) // source: Github espressif/esp-protocols/components/mdns/examples
 {
     ESP_ERROR_CHECK(mdns_init());
-    mdns_hostname_set("pedal");                          // http://pedal.local
-    mdns_instance_name_set("GuitarFX");
+    mdns_hostname_set("dspfx");                          // http://dspfx.local
+    mdns_instance_name_set("SystemDSP");
     mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
 }
 

@@ -118,7 +118,7 @@ void wifi_init_apsta(void)
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap_config) );
     ESP_ERROR_CHECK(esp_wifi_start() );
 
-    ESP_LOGI(TAG, "wifi_init_apsta finished. Pedal WiFi: %s", AP_SSID);
+    ESP_LOGI(TAG, "wifi_init_apsta finished. Own WiFi: %s", AP_SSID);
 
     /* Waiting until either the connection is established (WIFI_CONNECTED_BIT) or connection failed for the maximum
      * number of re-tries (WIFI_FAIL_BIT). The bits are set by event_handler() (see above) */

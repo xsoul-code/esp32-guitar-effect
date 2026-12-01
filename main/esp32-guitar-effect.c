@@ -77,7 +77,7 @@ void ui_task(void *pvParameters)
         bool any = stm32_state.fx_dist == 1 || stm32_state.fx_chorus == 1 ||
                    stm32_state.fx_echo == 1 || stm32_state.fx_reverb == 1;
 
-        const char *left = "GuitarFX";
+        const char *left = "SystemDSP";
         if (!online) left = "STM32 ---";
         else if (bypass) left = " BYPASS ";
         else if (!any) left = "CLEAN";
@@ -91,7 +91,7 @@ void ui_task(void *pvParameters)
         snprintf(line, sizeof(line), "%-10s%c%s", left, wifi_connected ? '\x01' : ' ', clock);
         oled_line(0, line, (online && bypass) ? "1111111100000000" : NO_INV);
 
-        bool lit = online && !bypass;    // like the LED on a pedal
+        bool lit = online && !bypass;    // like the LED of an effect
         draw_tiles(2, 1, online ? "DIST" : "-", lit && stm32_state.fx_dist == 1, online ? "CHORUS" : "-", lit && stm32_state.fx_chorus == 1);
         oled_line(3, "", NO_INV);
         draw_tiles(4, 5, online ? "ECHO" : "-", lit && stm32_state.fx_echo == 1, online ? "REVERB" : "-", lit && stm32_state.fx_reverb == 1);
@@ -104,7 +104,7 @@ void ui_task(void *pvParameters)
         }
         else
         {
-            snprintf(line, sizeof(line), "%-13s\x02%-2d", wifi_connected ? "pedal.local" : "192.168.4.1", panels);
+            snprintf(line, sizeof(line), "%-13s\x02%-2d", wifi_connected ? "dspfx.local" : "192.168.4.1", panels);
             oled_line(6, "", NO_INV);
             oled_line(7, line, NO_INV);
         }
@@ -137,7 +137,7 @@ void app_main(void)
 
     // WiFi section
     ssd1306_display_text(&dev, 3, "WiFi: ...", 9, false);
-    ESP_LOGI(TAG, "WiFi MODE APSTA (home WiFi + pedal WiFi)");
+    ESP_LOGI(TAG, "WiFi MODE APSTA (home WiFi + own WiFi)");
     wifi_init_apsta();
     ssd1306_display_text(&dev, 3, "WiFi: OK ", 9, false);
 

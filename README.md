@@ -1,11 +1,11 @@
 # ESP32 Guitar Effect
 
-ESP32 firmware for the control node of a digital guitar effects pedal (engineering thesis).
+ESP32 firmware for the control node of the engineering thesis *System Cyfrowego Przetwarzania Sygnału Gitarowego ze Sterowaniem Bezprzewodowym* (digital guitar signal processing system with wireless control).
 Built with ESP-IDF and FreeRTOS.
 
 ## Architecture
 
-The pedal uses two microcontrollers connected by a UART link.
+The system uses two microcontrollers connected by a UART link.
 The STM32 does all audio processing. The ESP32 does not touch audio; it only sends
 commands and shows the state reported by the STM32.
 
@@ -25,12 +25,12 @@ commands and shows the state reported by the STM32.
   forwards `SET` and `GET` from the panel to the STM32 and sends every STM32 line except
   `PONG` to all open panels. The panel has the effect on/off buttons, bypass, sliders for
   all parameters, the macro knob setting and the spectrum chart. The panel text is in Polish.
-- **WiFi** - the ESP32 runs in AP+STA mode. It creates its own network "GuitarFX"
-  (password `guitarfx` by default) and also connects to the home WiFi set in menuconfig.
-  The panel is at http://pedal.local (mDNS, home network) or http://192.168.4.1
-  (pedal's own network). If the home WiFi fails after the set number of retries,
-  the pedal network still works.
-- **OLED status screen** - 128x64 I2C display. Top line: pedal state (`GuitarFX`, `CLEAN` when no
+- **WiFi** - the ESP32 runs in AP+STA mode. It creates its own network "SystemDSP"
+  (password `systemdsp` by default) and also connects to the home WiFi set in menuconfig.
+  The panel is at http://dspfx.local (mDNS, home network) or http://192.168.4.1
+  (ESP32's own network). If the home WiFi fails after the set number of retries,
+  the ESP32 network still works.
+- **OLED status screen** - 128x64 I2C display. Top line: system state (`SystemDSP`, `CLEAN` when no
   effect is on, `BYPASS`, or `STM32 ---` when the link is down), WiFi icon and clock (SNTP over the home WiFi,
   Polish time zone). Middle: four tiles DIST / CHORUS / ECHO / REVERB, inverted when on.
   Bottom: panel address and number of open panels; for 3 s after a change it shows the
@@ -78,7 +78,7 @@ Set your home WiFi and check the rest in `menuconfig`:
 idf.py menuconfig
 ```
 
-- **WiFi Configuration** - home WiFi SSID, password, max retry; pedal WiFi name and password
+- **WiFi Configuration** - home WiFi SSID, password, max retry; own WiFi name and password
   (SoftAP, empty password = open network)
 - **SSD1306 Configuration** - I2C interface, SDA/SCL pins, panel type, X offset (2 for SH1106)
 
@@ -109,8 +109,8 @@ pick the ST-LINK port instead of the ESP32.
 ## Protocol
 
 The ESP32 and the STM32 exchange ASCII lines: `SET`, `GET`, `PING` one way and `VAL`, `END`,
-`HELLO`, `FFT`, `ERR` the other. Current version is v4 (STM32 sends `HELLO 4`): 21 parameters
-(`GET ALL` = 21 `VAL` lines + `END`), all values are floats and `VAL` always has 3 decimals.
+`HELLO`, `FFT`, `ERR` the other. Current version is v5 (STM32 sends `HELLO 5`): 22 parameters
+(`GET ALL` = 22 `VAL` lines + `END`), all values are floats and `VAL` always has 3 decimals.
 The full specification, shared with the STM32 repository, is in
 [docs/UART_PROTOCOL.md](docs/UART_PROTOCOL.md).
 
@@ -127,6 +127,6 @@ Used documentation in implementation process:
   - [protocols/https_server/wss_server](https://github.com/espressif/esp-idf/tree/master/examples/protocols/https_server/wss_server) - sending to all WebSocket clients
   - [peripherals/adc/oneshot_read](https://github.com/espressif/esp-idf/tree/master/examples/peripherals/adc/oneshot_read) - potentiometers
   - [storage/nvs/nvs_rw_value](https://github.com/espressif/esp-idf/tree/master/examples/storage/nvs/nvs_rw_value) - macro knob setting in NVS
-- [esp-protocols mDNS examples](https://github.com/espressif/esp-protocols/tree/master/components/mdns/examples) - `pedal.local`
+- [esp-protocols mDNS examples](https://github.com/espressif/esp-protocols/tree/master/components/mdns/examples) - `dspfx.local`
 - [FreeRTOS Documentation](https://www.freertos.org/Documentation/RTOS_book.html)
 - [esp-idf-ssd1306](https://github.com/nopnop2002/esp-idf-ssd1306) - SSD1306/SH1106 OLED driver component for ESP-IDF

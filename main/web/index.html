@@ -3,73 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedał efektów gitarowych DSP</title>
+<title>System Cyfrowego Przetwarzania Sygnału Gitarowego</title>
 <style>
 body {
   margin: 0;
   background: #ffffff;
   color: #333333;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
 }
 #top {
   background: #003571;
   color: #ffffff;
-  padding: 14px 16px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
 }
-#top img { height: 44px; display: block; margin-bottom: 10px; }
-#top h1 { margin: 0; font-size: 22px; }
-#top p { margin: 4px 0 0 0; font-size: 14px; }
+#top img { height: 32px; display: block; }
+#top h1 { margin: 0; font-size: 18px; }
+#top p { margin: 0; font-size: 13px; }
+#status { margin-left: auto; font-size: 13px; }
 #main {
-  max-width: 760px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 12px 12px 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 24px;
 }
+#wide { grid-column: 1 / -1; }
 h2 {
   color: #003571;
-  font-size: 18px;
+  font-size: 15px;
   border-bottom: 1px solid #003571;
-  padding-bottom: 3px;
-  margin: 24px 0 8px 0;
+  padding-bottom: 2px;
+  margin: 10px 0 4px 0;
 }
+p { margin: 4px 0; }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-td { padding: 4px 4px; vertical-align: middle; }
-td:first-child { width: 40%; }
-td:last-child { width: 5em; text-align: right; white-space: nowrap; }
+td { padding: 1px 4px; vertical-align: middle; }
+td:first-child { width: 42%; }
+td:last-child { width: 4.5em; text-align: right; white-space: nowrap; }
 input[type=range] { width: 100%; margin: 0; }
 button {
   background: #ffffff;
   color: #003571;
   border: 1px solid #003571;
-  padding: 6px 12px;
-  margin: 0 6px 6px 0;
-  font-size: 15px;
+  padding: 4px 10px;
+  margin: 0 4px 4px 0;
+  font-size: 14px;
   cursor: pointer;
 }
 button.on { background: #003571; color: #ffffff; }
-select { font-size: 15px; padding: 3px; }
-canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; }
-#footer {
-  border-top: 1px solid #cccccc;
-  margin-top: 30px;
-  padding: 10px 0 20px 0;
-  color: #777777;
-  font-size: 13px;
-}
+select { font-size: 14px; padding: 2px; }
+canvas { display: block; width: 100%; height: 150px; border: 1px solid #cccccc; }
 </style>
 </head>
 <body>
 
 <div id="top">
   <img src="logo.png" alt="Wydział Inżynierii Elektrycznej i Komputerowej">
-  <h1>Pedał efektów gitarowych DSP</h1>
+  <h1>System Cyfrowego Przetwarzania Sygnału Gitarowego ze Sterowaniem Bezprzewodowym</h1>
   <p>Praca inżynierska - panel sterowania ESP32</p>
+  <span id="status">ESP32: <b id="esp">brak połączenia</b> &nbsp; STM32: <b id="stm">offline</b></span>
 </div>
 
 <div id="main">
 
-<p>ESP32: <b id="esp">brak połączenia</b> &nbsp;&nbsp; STM32: <b id="stm">offline</b></p>
-
+<div>
 <h2>Efekty</h2>
 <p>
   <button id="bypass" onclick="toggle('bypass')">Bypass</button>
@@ -84,8 +87,16 @@ canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; 
 <tr><td>Głośność</td><td><input type="range" id="volume" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_volume">-</td></tr>
 <tr><td>Wzmocnienie czystego toru</td><td><input type="range" id="clean_gain" min="0" max="64" step="0.5" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_clean_gain">-</td></tr>
 <tr><td>Czułość wejścia kodeka</td><td><input type="range" id="linvol" min="0" max="23" step="1" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_linvol">-</td></tr>
+<tr><td>Poziom wyjścia</td><td><input type="range" id="out_db" min="-40" max="0" step="1" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_out_db">-</span> dB</td></tr>
 </table>
+<p>
+  Wyjście:
+  <button id="out_line" onclick="send('SET out_db 0')">Jack 3,5 Line</button>
+  <button id="out_jack" onclick="outJack()">Jack 6,3</button>
+</p>
+</div>
 
+<div>
 <h2>Korekcja</h2>
 <table>
 <tr><td>Niskie 100 Hz</td><td><input type="range" id="eq_low_db" min="-12" max="12" step="0.5" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_eq_low_db">-</span> dB</td></tr>
@@ -104,7 +115,9 @@ canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; 
 <tr><td>Częstotliwość LFO</td><td><input type="range" id="chorus_rate_hz" min="0.05" max="5" step="0.05" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_chorus_rate_hz">-</span> Hz</td></tr>
 <tr><td>Głębokość</td><td><input type="range" id="chorus_depth" min="0" max="1" step="0.01" oninput="slide(this)" onchange="slideEnd(this)"></td><td id="v_chorus_depth">-</td></tr>
 </table>
+</div>
 
+<div>
 <h2>Echo</h2>
 <table>
 <tr><td>Czas opóźnienia</td><td><input type="range" id="echo_time_ms" min="20" max="1000" step="10" oninput="slide(this)" onchange="slideEnd(this)"></td><td><span id="v_echo_time_ms">-</span> ms</td></tr>
@@ -133,15 +146,14 @@ canvas { display: block; width: 100%; height: 200px; border: 1px solid #cccccc; 
     <option value="clean_gain">Wzmocnienie czystego toru</option>
   </select>
 </p>
-<p>Szóste pokrętło (GPIO33) steruje wybranym parametrem, a wybór jest zapamiętywany po wyłączeniu zasilania.</p>
+<p>Pokrętło GPIO33, wybór zapamiętany w NVS.</p>
+</div>
 
+<div id="wide">
 <h2>Widmo sygnału</h2>
-<p><button id="fft" onclick="toggle('fft')">Włącz</button></p>
+<p><button id="fft" onclick="toggle('fft')">Włącz</button> Ostatni komunikat: <span id="lastmsg">-</span></p>
 <canvas id="spectrum"></canvas>
-
-<p>Ostatni komunikat: <span id="lastmsg">-</span></p>
-
-<div id="footer">Praca inżynierska - sterowanie procesorem efektów gitarowych (ESP32 + STM32)</div>
+</div>
 
 </div>
 
@@ -177,7 +189,7 @@ function send(text) {
 }
 
 function sendValue(name, v) {
-  if (name == 'linvol') send('SET ' + name + ' ' + Math.round(v));
+  if (name == 'linvol' || name == 'out_db') send('SET ' + name + ' ' + Math.round(v));
   else send('SET ' + name + ' ' + v.toFixed(3));
 }
 
@@ -199,6 +211,13 @@ function slideEnd(el) {
 function toggle(name) {
   if (values[name] == 1) send('SET ' + name + ' 0');
   else send('SET ' + name + ' 1');
+}
+
+function outJack() {
+  // settings for the 6,3 mm jack and a guitar amplifier
+  send('SET out_db -30');
+  send('SET linvol 12');
+  send('SET clean_gain 14.5');
 }
 
 function handleLine(line) {
@@ -230,6 +249,11 @@ function showValue(name, v) {
     el.checked = (v == 1);
   } else {
     document.getElementById('v_' + name).textContent = v;
+    if (name == 'out_db') {
+      // 0 dB = line level, -30 dB = guitar amplifier
+      document.getElementById('out_line').className = (v == 0) ? 'on' : '';
+      document.getElementById('out_jack').className = (v == -30) ? 'on' : '';
+    }
     // do not move the slider under the user's finger
     if (!lastTouch[name] || Date.now() - lastTouch[name] > 500) el.value = v;
   }
@@ -239,7 +263,7 @@ function drawSpectrum(data) {
   var c = document.getElementById('spectrum');
   var ctx = c.getContext('2d');
   c.width = c.clientWidth;
-  c.height = 200;
+  c.height = 150;
 
   var left = 46, right = c.width - 6, top = 8, bottom = c.height - 20;
   var bw = (right - left) / 16;
